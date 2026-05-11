@@ -1,0 +1,94 @@
+<div class="title">
+    <h2>INSCRIPCIONES A CURSOS</h2>
+</div>
+
+<div class="container">
+
+    <div class="form-group mb-3">
+        <label for="dni">DNI</label>
+        <input type="text" (keypress)="soloNumeros($event)" placeholder="Ingrese su DNI"[(ngModel)]="inscripcion.dni"
+        class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="precio"> Precio {{ inscripcion.precio | currency }}</label>
+        <input type="number" [(ngModel)]="inscripcion.precio" (input)="calcularTotal()" class="form-control" />
+    </div>
+
+    <div *ngIf="inscripcion.precio > 0 && inscripcion.categoriaAlumno > 0 ">
+        <label>Total a Pagar : {{inscripcion.total | currency}} </label>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="categoriaAlumno">Categoría del Alumno</label>
+        <select [(ngModel)]="inscripcion.categoriaAlumno" (change)="calcularTotal()" class="form-control">
+            <option value="" disabled selected>Seleccione una categoría</option>
+            <option value="1">Estudiante</option>
+            <option value="2">Egresado</option>
+            <option value="3">Particular</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="fechaInscripcion">Fecha de Inscripción</label>
+        <input type="date" [(ngModel)]="inscripcion.fechaInscripcion" class="form-control" />
+    </div>
+
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" placeholder="email" aria-label="email" aria-describedby="basic-addon2">
+        <span class="input-group-text" id="basic-addon2">@example.com</span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="curso">Curso</label>
+        <select [(ngModel)]="inscripcion.curso" class="form-control">
+            <option value="" disabled selected>Seleccione un curso</option>
+            <option type="text" value="TECNOLOGÍA">TECNOLOGÍA DE LAS COMUNICACIONES</option>
+            <option type="text" value="INVESTIGACIÓN">INVESTIGACIÓN CIENTÍFICA</option>
+            <option type="text" value="QA">QA TESTING</option>
+            <!-- <option *ngFor="let curso of cursos" [value]="curso">{{ curso }}</option> -->
+        </select>
+    </div>
+    <button type="submit" (click)="registrar()" class="btn btn-primary mb-3">REGISTRAR</button>
+
+    <div *ngIf="listaInscripciones && listaInscripciones.length > 0">
+        <h3>Listado de Inscripciones</h3>
+        <table id="tablaInscripciones" class="table table-hover table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>DNI</th>
+                    <th>Curso</th>
+                    <th>Categoría</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of listaInscripciones">
+                    <td>{{ item.dni }}</td>
+                    <td>{{ item.curso }}</td>
+                    <td>
+                        <span *ngIf="item.categoriaAlumno == 1" class="badge bg-primary">
+                            Estudiante
+                        </span>
+                        <span *ngIf="item.categoriaAlumno == 2" class="badge bg-success">
+                            Egresado
+                        </span>
+                        <span *ngIf="item.categoriaAlumno == 3" class="badge bg-warning text-dark">
+                            Particular
+                        </span>
+                    </td>
+                    <td>{{ item.total | currency }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div *ngIf="listaInscripciones.length === 0" class="alert alert-info">
+            No hay inscripciones registradas aún.
+        </div>
+        <div class="card mb-3 mt-3">
+            <h4>Categoría</h4>
+            <p>Estudiantes: {{ estudiante }}</p>
+            <p>Egresados: {{ egresado }}</p>
+            <p>Particulares: {{ particular }}</p>
+            <h5>Total General: {{ totalGeneral|currency }}</h5>
+        </div>
+    </div>

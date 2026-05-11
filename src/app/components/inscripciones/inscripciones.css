@@ -1,0 +1,139 @@
+/* FONDO GENERAL */
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+/* TITULO */
+.titulo {
+    color: #0d6efd;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+h3, h2{
+    color: rgb(133, 13, 253);
+    margin: 20px;
+    padding: 15px;
+    justify-content:center;
+}
+
+/* CARDS */
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+/* INPUTS */
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 8px rgba(13, 110, 253, 0.4);
+    border-color: #0d6efd;
+}
+
+/* BOTON */
+
+.btn-primary {
+    border-radius: 10px;
+    padding: 10px 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+}
+
+/* ALERT TOTAL */
+
+.alert {
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+/* TABLA *
+
+#tablaInscripciones {
+    border-radius: 10px;
+    overflow: hidden;
+}
+/* TABLA */
+#tablaInscripciones thead {
+    background-color: #0d6efd;
+    color: white;
+}
+
+#tablaInscripciones tbody tr {
+    transition: 0.2s;
+}
+
+#tablaInscripciones tbody tr:hover {
+    background-color: #eef5ff;
+}
+
+/* BADGES */
+
+.badge {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+/* DATATABLE */
+
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    margin-left: 5px;
+}
+/* DATATABLE */
+
+.dataTables_wrapper .dataTables_length select {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 5px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 8px !important;
+    margin: 3px;
+    transition: 0.3s;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #0d6efd !important;
+    color: rgb(18, 239, 18) !important;
+}
+
+/* RESUMEN */
+
+.resumen-card {
+    background: linear-gradient(135deg, #0d6efd, #3589f0);
+    color: white;
+    border-radius: 15px;
+}
+
+.resumen-card hr {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .titulo {
+        font-size: 26px;
+    }
+
+}

@@ -1,0 +1,26 @@
+.carousel-item img {
+    height: 300px;/* Altura para celulares */
+    object-fit: cover;
+}
+
+@media (min-width: 768px) {
+    .carousel-item img {
+        height: 500px;/* Altura para tablets y PC */
+        width: 100%;/* Que ocupe todo el ancho */
+        object-fit: cover;/* Evita que la imagen se deforme */
+        object-position: center;/* Centra la imagen si tiene que recortar */      
+    }
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    padding: 20px;
+    bottom: 10%;
+}
+
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: #000;
+}

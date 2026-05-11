@@ -1,0 +1,73 @@
+<div class="container mt-5 text-center">
+  <h2 class="mb-4">Juego de Memoria Profesional</h2>
+  <!-- Banner de Mensajes -->
+  @if (mensajeFinal) {
+  <div class="alert alert-danger shadow-lg border-start border-5 border-danger animate__animated animate__shakeX"
+    role="alert">
+    <div class="d-flex align-items-center justify-content-center">
+      <i class="bi bi-exclamation-triangle-fill fs-2 me-3"></i>
+      <div>
+        <h4 class="alert-heading mb-0">{{ mensajeFinal }}</h4>
+      </div>
+    </div>
+    <hr>
+    <button class="btn btn-danger px-5" (click)="resetearJuego()">
+      ¡ INTENTAR DE NUEVO !
+    </button>
+  </div>
+  }
+  <!-- Sección de Estadísticas e Intentos -->
+  @if (juegoIniciado) {
+  <div class="row justify-content-center mb-4">
+    <div class="col-auto">
+      <div class="card p-3 bg-light border-primary">
+        <h4 class="mb-0">Intentos restantes: <span class="badge bg-primary">{{intentos}}</span></h4>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Sección de Botones -->
+  <div class="mb-5">
+    @if (!juegoIniciado) {
+    <button class="btn btn-success btn-lg me-2 shadow" (click)="iniciarJuego()">
+      <i class="bi bi-play-fill"></i> INICIAR JUEGO
+    </button>
+    } @else {
+    <button class="btn btn-warning btn-lg me-2 shadow" (click)="inicioIntentar()" [disabled]="intentos === 0 && !girar">
+      <i class="bi bi-hand-index-thumb"> INTENTAR</i>
+    </button>
+
+    <button class="btn btn-danger btn-lg shadow" (click)="resetearJuego()">
+      <i class="bi bi-arrow-clockwise">REINICIAR</i>
+    </button>
+    }
+  </div>
+
+  <!-- Tablero -->
+  @if (juegoIniciado) {
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    @for (t of tarjetas; track t.id) {
+    <div class="col">
+      <!-- El estilo de opacidad ayuda a saber cuándo puedes clickear -->
+      <div class="card h-100 shadow-sm shadow-hover border-3 border-secondary" (click)="revelar(t)"
+        [style.opacity]="(!girar && !t.encontrada) ? '0.5' : '1'" [style.cursor]="girar ? 'pointer' : 'not-allowed'">
+
+        <div class="card-body d-flex align-items-center justify-content-center" style="height: 150px;">
+          @if (t.volteada || t.encontrada) {
+          <img [src]="t.img" class="img-fluid animate__animated animate__flipInY" style="max-height: 110px;">
+          } @else {
+          <span class="display-6 text-muted">?</span>
+          }
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="alert alert-info py-5 shadow-sm">
+    <h3>¡Bienvenido!</h3>
+    <p>Presiona el botón <strong>"INICIAR JUEGO"</strong> para comenzar.</p>
+  </div>
+  }
+</div>

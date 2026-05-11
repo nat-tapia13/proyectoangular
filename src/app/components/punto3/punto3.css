@@ -1,0 +1,24 @@
+.container {
+  max-width: 900px;
+  padding: 35px;
+}
+
+.card {
+  transition: transform 0.3s ease; /* Efecto suave al clickear */
+}
+
+.card:hover {
+  transform: scale(1.03); /* Se agranda un poquito al pasar el mouse */
+}
+
+/* Clase para las tarjetas ya ganadas */
+.border-success {
+  border-width: 3px !important;
+  opacity: 0.8;
+}
+
+.alert {
+  max-width: 500px;
+  margin: 20px auto;
+  border-radius: 15px;
+}
